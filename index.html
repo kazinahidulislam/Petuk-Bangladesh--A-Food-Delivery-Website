@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পেটুক বাংলাদেশ - খাবার ডেলিভারি</title>
+    <link rel="stylesheet" href="style.css?v=3.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="toast-container"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-left">
+                <div class="logo">
+                    <div class="logo-icon">পে</div>
+                    <div class="logo-text">
+                        <h1>পেটুক বাংলাদেশ</h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Navigation -->
+            <nav class="header-nav" id="customerNav" style="display: none;">
+                <button class="nav-btn active" data-view="home">
+                    <i class="fas fa-utensils"></i> খাবার মেনু
+                </button>
+                <button class="nav-btn" data-view="dashboard">
+                    <i class="fas fa-user-circle"></i> আমার ড্যাশবোর্ড
+                </button>
+                <button class="nav-btn" id="locationBtn">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="locationText">অবস্থান</span>
+                </button>
+            </nav>
+
+            <!-- Seller Navigation -->
+            <nav class="header-nav" id="sellerNav" style="display: none;">
+                <button class="nav-btn active" data-view="sellerDashboard">
+                    <i class="fas fa-tachometer-alt"></i> ড্যাশবোর্ড
+                </button>
+                <button class="nav-btn" data-view="sellerOrders">
+                    <i class="fas fa-shopping-bag"></i> অর্ডার
+                </button>
+                <button class="nav-btn" data-view="sellerFoods">
+                    <i class="fas fa-utensils"></i> খাবার
+                </button>
+            </nav>
+
+            <!-- Admin Navigation -->
+            <nav class="header-nav" id="adminNav" style="display: none;">
+                <button class="nav-btn active" data-view="adminDashboard">
+                    <i class="fas fa-tachometer-alt"></i> ড্যাশবোর্ড
+                </button>
+                <button class="nav-btn" data-view="adminUsers">
+                    <i class="fas fa-users"></i> ব্যবহারকারী
+                </button>
+                <button class="nav-btn" data-view="adminSellers">
+                    <i class="fas fa-store"></i> বিক্রেতা
+                </button>
+                <button class="nav-btn" data-view="adminFoods">
+                    <i class="fas fa-utensils"></i> খাবার
+                </button>
+                <button class="nav-btn" data-view="adminOrders">
+                    <i class="fas fa-shopping-bag"></i> অর্ডার
+                </button>
+                <button class="nav-btn" data-view="adminReports">
+                    <i class="fas fa-chart-bar"></i> রিপোর্ট
+                </button>
+            </nav>
+
+            <!-- Delivery Navigation -->
+            <nav class="header-nav" id="deliveryNav" style="display: none;">
+                <button class="nav-btn active" data-view="deliveryDashboard">
+                    <i class="fas fa-motorcycle"></i> ডেলিভারি ড্যাশবোর্ড
+                </button>
+            </nav>
+
+            <div class="header-right">
+    <button class="icon-btn mobile-menu-btn" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <button class="icon-btn" id="cartBtn" style="display: none;">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge" id="cartBadge">0</span>
+    </button>
+                
+                <button class="icon-btn" id="notificationBtn" style="display: none;">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadge">0</span>
+                </button>
+
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <i class="fas fa-user user-icon"></i>
+                    <span class="user-name" id="userName"></span>
+                    <span class="user-badge" id="userBadge"></span>
+                </div>
+
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn-outline" id="loginBtn">লগইন</button>
+                    <button class="btn btn-primary" id="signupBtn">সাইন আপ</button>
+                </div>
+
+                <button class="btn btn-outline" id="logoutBtn" style="display: none;">লগআউট</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Home View -->
+        <div id="homeView" class="view active">
+            <div class="container">
+                <div class="hero-section">
+                    <h2>আপনার পছন্দের খাবার অর্ডার করুন</h2>
+                    <p>ঢাকার সেরা রেস্তোরাঁ ও হোম কুকদের কাছ থেকে</p>
+                    <div class="notification-banner">
+                        <i class="fas fa-gift"></i>
+                        <span>আজকে আপনার পছন্দের রেস্টুরেন্টে ১৫% ছাড়!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-section">
+                <div class="container">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="খাবার বা রেস্তোরাঁ খুঁজুন...">
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button class="btn btn-outline" id="toggleFiltersBtn">
+                            <i class="fas fa-filter"></i> ফিল্টার
+                        </button>
+                        <button class="btn btn-outline" id="donationFilterBtn">
+                            <i class="fas fa-heart"></i> দান খাবার
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="filtersPanel" class="filters-panel" style="display: none;">
+                <div class="container">
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label>বিভাগ</label>
+                            <select id="categoryFilter">
+                                <option value="সব">সব</option>
+                                <option value="সকালের খাবার">সকালের খাবার</option>
+                                <option value="দুপুরের খাবার">দুপুরের খাবার</option>
+                                <option value="রাতের খাবার">রাতের খাবার</option>
+                                <option value="নাস্তা">নাস্তা</option>
+                                <option value="মিষ্টি ও পিঠা">মিষ্টি ও পিঠা</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>বিক্রেতা</label>
+                            <select id="sellerTypeFilter">
+                                <option value="সব">সব</option>
+                                <option value="রেস্তোরাঁ">রেস্তোরাঁ</option>
+                                <option value="হোম কুক">হোম কুক</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>অবস্থান</label>
+                            <select id="locationFilter">
+                                <option value="সব">সব</option>
+                                <option value="ঢাকা">ঢাকা</option>
+                                <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                                <option value="সিলেট">সিলেট</option>
+                                <option value="রাজশাহী">রাজশাহী</option>
+                                <option value="খুলনা">খুলনা</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>মূল্য সীমা: <span id="priceRangeText">০-১০০০ টাকা</span></label>
+                            <input type="range" id="priceRange" min="0" max="1000" value="1000">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <h3 style="margin: 2rem 0 1rem;">জনপ্রিয় খাবার</h3>
+                <div class="food-grid" id="foodGrid"></div>
+            </div>
+        </div>
+
+        <!-- Customer Dashboard View -->
+        <div id="dashboardView" class="view">
+            <div class="container">
+                <!-- User Profile Welcome Hero -->
+                <div class="user-profile-hero">
+                    <div class="user-hero-left">
+                        <div class="user-avatar-circle" id="customerAvatarCircle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-hero-info">
+                            <div class="user-hero-badge-row">
+                                <span class="badge-role" id="customerRoleBadge"><i class="fas fa-crown"></i> সম্মানিত গ্রাহক</span>
+                                <span class="badge-status" id="customerStatusBadge"><i class="fas fa-check-circle"></i> সচল অ্যাকাউন্ট</span>
+                            </div>
+                            <h2 class="user-hero-name" id="customerHeroName">স্বাগতম, গ্রাহক!</h2>
+                            <div class="user-hero-meta">
+                                <span id="customerHeroPhone"><i class="fas fa-phone-alt"></i> ফোন নম্বর নেই</span>
+                                <span class="meta-dot">•</span>
+                                <span id="customerHeroLocation"><i class="fas fa-map-marker-alt"></i> ঢাকা</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-hero-right">
+                        <button class="btn btn-primary" onclick="showView('home')">
+                            <i class="fas fa-utensils"></i> খাবার অর্ডার করুন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Customer Quick Stats -->
+                <div class="customer-stats-grid">
+                    <div class="cust-stat-card stat-orders">
+                        <div class="cust-stat-icon">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="cust-stat-info">
+                            <h3 id="custTotalOrders">০</h3>
+                            <p>মোট অর্ডার</p>
+                        </div>
+                    </div>
+                    <div class="cust-stat-card stat-active">
+                        <div class="cust-stat-icon">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <div class="cust-stat-info">
+                            <h3 id="custActiveOrders">০</h3>
+                            <p>চলমান অর্ডার</p>
+                        </div>
+                    </div>
+                    <div class="cust-stat-card stat-wishlist">
+                        <div class="cust-stat-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="cust-stat-info">
+                            <h3 id="custWishlistCount">০</h3>
+                            <p>উইশলিস্ট আইটেম</p>
+                        </div>
+                    </div>
+                    <div class="cust-stat-card stat-spent">
+                        <div class="cust-stat-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="cust-stat-info">
+                            <h3 id="custTotalSpent">০ ৳</h3>
+                            <p>মোট খরচ</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-tabs">
+                    <button class="dashboard-tab active" data-tab="orders">
+                        <i class="fas fa-receipt"></i> আমার অর্ডার <span class="tab-badge" id="ordersTabBadge">০</span>
+                    </button>
+                    <button class="dashboard-tab" data-tab="wishlist">
+                        <i class="fas fa-heart"></i> পছন্দের তালিকা <span class="tab-badge" id="wishlistTabBadge">০</span>
+                    </button>
+                    <button class="dashboard-tab" data-tab="profile">
+                        <i class="fas fa-user-cog"></i> প্রোফাইল সেটিংস
+                    </button>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="ordersTab" class="dashboard-tab-content active">
+                    <div class="section-title-row">
+                        <div>
+                            <h3><i class="fas fa-history"></i> অর্ডারের বিবরণ ও ট্র্যাকিং</h3>
+                            <p class="section-subtitle">আপনার পূর্ববর্তী ও বর্তমান সকল অর্ডারের বিস্তারিত ট্র্যাক করুন</p>
+                        </div>
+                    </div>
+                    <div id="ordersList"></div>
+                </div>
+
+                <!-- Wishlist Tab -->
+                <div id="wishlistTab" class="dashboard-tab-content" style="display: none;">
+                    <div class="section-title-row">
+                        <div>
+                            <h3><i class="fas fa-heart" style="color: #e91e63;"></i> আপনার পছন্দের খাবার সমূহ</h3>
+                            <p class="section-subtitle">যে খাবারগুলো আপনি পরবর্তীতে অর্ডার করার জন্য সেভ করেছেন</p>
+                        </div>
+                    </div>
+                    <div id="wishlistItems" class="food-grid"></div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profileTab" class="dashboard-tab-content" style="display: none;">
+                    <div class="profile-layout-grid">
+                        <div class="profile-form-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-user-edit"></i> ব্যক্তিগত তথ্য পরিবর্তন</h3>
+                                <p>আপনার ডেলিভারি তথ্য ও যোগাযোগ নম্বর হালনাগাদ রাখুন</p>
+                            </div>
+                            <form id="profileForm">
+                                <div class="form-group">
+                                    <label><i class="fas fa-user"></i> আপনার পুরো নাম</label>
+                                    <input type="text" id="profileName" placeholder="যেমন: রহিম করিম" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-phone"></i> মোবাইল নম্বর (বাংলাদেশ)</label>
+                                    <input type="tel" id="profilePhone" placeholder="01XXX XXXXXX" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-map-marker-alt"></i> ডেলিভারি ঠিকানা</label>
+                                    <input type="text" id="profileAddress" placeholder="যেমন: বাড়ি #১২, রোড #৪, ধানমন্ডি, ঢাকা" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-save-profile">
+                                    <i class="fas fa-save"></i> পরিবর্তন সংরক্ষণ করুন
+                                </button>
+                            </form>
+                        </div>
+                        <div class="profile-summary-card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-id-card"></i> অ্যাকাউন্ট তথ্য</h3>
+                            </div>
+                            <div class="account-info-list">
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-envelope"></i> ইমেইল</span>
+                                    <span class="info-value" id="profileEmailDisplay">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-user-tag"></i> ইউজার টাইপ</span>
+                                    <span class="info-value" id="profileRoleDisplay">গ্রাহক</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-calendar-alt"></i> যোগদানের তারিখ</span>
+                                    <span class="info-value" id="profileJoinDateDisplay">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label"><i class="fas fa-shield-alt"></i> অ্যাকাউন্ট স্ট্যাটাস</span>
+                                    <span class="info-value badge-status-active">সচল</span>
+                                </div>
+                            </div>
+                            <div class="profile-quick-action">
+                                <button class="btn btn-outline btn-block" onclick="handleLogout()">
+                                    <i class="fas fa-sign-out-alt"></i> লগআউট করুন
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Dashboard View -->
+        <div id="sellerDashboardView" class="view">
+            <div class="container">
+                <!-- Seller Hero -->
+                <div class="user-profile-hero seller-hero-gradient">
+                    <div class="user-hero-left">
+                        <div class="user-avatar-circle seller-avatar">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="user-hero-info">
+                            <div class="user-hero-badge-row">
+                                <span class="badge-role seller-badge" id="sellerTypeBadge"><i class="fas fa-utensils"></i> বিক্রেতা পার্টনার</span>
+                                <span class="badge-status approved-badge" id="sellerApprovalBadge"><i class="fas fa-check-circle"></i> অনুমোদিত কিচেন</span>
+                            </div>
+                            <h2 class="user-hero-name" id="sellerStoreName">বিক্রেতা ড্যাশবোর্ড</h2>
+                            <div class="user-hero-meta">
+                                <span id="sellerStoreLocation"><i class="fas fa-map-marker-alt"></i> ঢাকা</span>
+                                <span class="meta-dot">•</span>
+                                <span><i class="fas fa-chart-line"></i> লাইভ শপ পারফরম্যান্স</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-hero-right">
+                        <button class="btn btn-primary" id="sellerHeroAddFoodBtn" onclick="showModal('addFoodModal')">
+                            <i class="fas fa-plus-circle"></i> নতুন খাবার যোগ করুন
+                        </button>
+                        <button class="btn btn-secondary-light" onclick="showView('sellerOrders')">
+                            <i class="fas fa-clipboard-list"></i> অর্ডার সমূহ
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-orders">
+                        <div class="stat-icon icon-orders">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalOrders">০</h3>
+                            <p>মোট অর্ডার</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-sales">
+                        <div class="stat-icon icon-sales">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalSales">০ টাকা</h3>
+                            <p>মোট বিক্রয়</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-foods">
+                        <div class="stat-icon icon-foods">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalFoods">০</h3>
+                            <p>মোট খাবার</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-rating">
+                        <div class="stat-icon icon-rating">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avgRating">০.০</h3>
+                            <p>গড় রেটিং</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section modern-card">
+                    <div class="dashboard-section-header">
+                        <div class="section-title-wrap">
+                            <div class="section-icon-pill icon-pill-primary"><i class="fas fa-bell"></i></div>
+                            <div>
+                                <h3>সাম্প্রতিক অর্ডার</h3>
+                                <p class="text-muted">গ্রাহকদের সর্বশেষ অর্ডারসমূহ দ্রুত প্রসেস করুন</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-outline" onclick="showView('sellerOrders')">সব দেখুন <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div id="sellerRecentOrders"></div>
+                </div>
+
+                <div class="dashboard-section modern-card">
+                    <div class="dashboard-section-header">
+                        <div class="section-title-wrap">
+                            <div class="section-icon-pill icon-pill-warning"><i class="fas fa-fire"></i></div>
+                            <div>
+                                <h3>জনপ্রিয় খাবার</h3>
+                                <p class="text-muted">আপনার দোকানের সর্বাধিক বিক্রিত খাবার</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm btn-outline" onclick="showView('sellerFoods')">মেনু পরিচালনা <i class="fas fa-utensils"></i></button>
+                    </div>
+                    <div id="sellerPopularFoods"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Orders View -->
+        <div id="sellerOrdersView" class="view">
+    <div class="container">
+        <h2 class="view-title">অর্ডার ব্যবস্থাপনা</h2>
+        
+        <div class="order-tabs">
+            <button class="order-tab active" data-tab="pendingOrders">পেন্ডিং অর্ডার</button>
+            <button class="order-tab" data-tab="activeOrders">সক্রিয় অর্ডার</button>
+            <button class="order-tab" data-tab="completedOrders">সম্পূর্ণ অর্ডার</button>
+        </div>
+
+        <div id="pendingOrdersTab" class="order-tab-content active">
+            <div id="pendingOrdersList"></div>
+        </div>
+
+        <div id="activeOrdersTab" class="order-tab-content">
+            <div id="activeOrdersList"></div>
+        </div>
+
+        <div id="completedOrdersTab" class="order-tab-content">
+            <div id="completedOrdersList"></div>
+        </div>
+    </div>
+</div>
+
+
+        <!-- Delivery Dashboard View -->
+        <div id="deliveryDashboardView" class="view">
+            <div class="container">
+                <!-- Delivery Hero -->
+                <div class="user-profile-hero delivery-hero-gradient">
+                    <div class="user-hero-left">
+                        <div class="user-avatar-circle delivery-avatar">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <div class="user-hero-info">
+                            <div class="user-hero-badge-row">
+                                <span class="badge-role delivery-badge"><i class="fas fa-shipping-fast"></i> রাইডার পার্টনার</span>
+                                <span class="badge-status approved-badge"><i class="fas fa-dot-circle"></i> ডিউটিতে সক্রিয়</span>
+                            </div>
+                            <h2 class="user-hero-name">ডেলিভারি ড্যাশবোর্ড</h2>
+                            <div class="user-hero-meta">
+                                <span><i class="fas fa-map-marked-alt"></i> দ্রুত ও নিরাপদ ডেলিভারি সেবা</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-orders">
+                        <div class="stat-icon icon-orders">
+                            <i class="fas fa-list-ul"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="deliveryTotalAssigned">০</h3>
+                            <p>মোট অ্যাসাইনড অর্ডার</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-active">
+                        <div class="stat-icon icon-active">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="deliveryActiveOrders">০</h3>
+                            <p>চলমান ডেলিভারি</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-delivered">
+                        <div class="stat-icon icon-delivered">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="deliveryCompletedOrders">০</h3>
+                            <p>সফল ডেলিভারি</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section modern-card">
+                    <div class="dashboard-section-header">
+                        <div class="section-title-wrap">
+                            <div class="section-icon-pill icon-pill-primary"><i class="fas fa-box-open"></i></div>
+                            <div>
+                                <h3>আমার ডেলিভারি টাস্ক সমূহ</h3>
+                                <p class="text-muted">চলমান ও পূর্ববর্তী অ্যাসাইনড অর্ডারের তালিকা</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="deliveryOrdersList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Foods View -->
+        <div id="sellerFoodsView" class="view">
+            <div class="container">
+                <h2 class="view-title">খাবার ব্যবস্থাপনা</h2>
+                
+                <div class="section-header">
+                    <button class="btn btn-primary" id="addFoodBtn">
+                        <i class="fas fa-plus"></i> নতুন খাবার যোগ করুন
+                    </button>
+                </div>
+
+                <div id="sellerFoodsList"></div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard View -->
+        <div id="adminDashboardView" class="view">
+            <div class="container">
+                <!-- Admin Hero -->
+                <div class="user-profile-hero admin-hero-gradient">
+                    <div class="user-hero-left">
+                        <div class="user-avatar-circle admin-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="user-hero-info">
+                            <div class="user-hero-badge-row">
+                                <span class="badge-role admin-badge"><i class="fas fa-lock"></i> সিস্টেম অ্যাডমিন</span>
+                                <span class="badge-status admin-status"><i class="fas fa-server"></i> সিস্টেম স্বাভাবিক</span>
+                            </div>
+                            <h2 class="user-hero-name">পেটুক বাংলাদেশ অ্যাডমিন প্যানেল</h2>
+                            <div class="user-hero-meta">
+                                <span><i class="fas fa-globe-asia"></i> পুরো প্ল্যাটফর্ম পরিচালনা ও পরিসংখ্যান</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="user-hero-right">
+                        <button class="btn btn-secondary-light" onclick="showView('adminUsers')">
+                            <i class="fas fa-users"></i> ব্যবহারকারী
+                        </button>
+                        <button class="btn btn-secondary-light" onclick="showView('adminSellers')">
+                            <i class="fas fa-store"></i> বিক্রেতা
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-users">
+                        <div class="stat-icon icon-users">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminTotalUsers">০</h3>
+                            <p>মোট ব্যবহারকারী</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-sellers">
+                        <div class="stat-icon icon-sellers">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminTotalSellers">০</h3>
+                            <p>মোট বিক্রেতা</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-orders">
+                        <div class="stat-icon icon-orders">
+                            <i class="fas fa-shopping-bag"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminTotalOrders">০</h3>
+                            <p>মোট অর্ডার</p>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-sales">
+                        <div class="stat-icon icon-sales">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="adminTotalSales">০ টাকা</h3>
+                            <p>মোট বিক্রয়</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section modern-card">
+                    <div class="dashboard-section-header">
+                        <div class="section-title-wrap">
+                            <div class="section-icon-pill icon-pill-primary"><i class="fas fa-receipt"></i></div>
+                            <div>
+                                <h3>সাম্প্রতিক অর্ডার</h3>
+                                <p class="text-muted">প্ল্যাটফর্মের লাইভ অর্ডার প্রবাহ</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="adminRecentOrders"></div>
+                </div>
+
+                <div class="dashboard-section modern-card">
+                    <div class="dashboard-section-header">
+                        <div class="section-title-wrap">
+                            <div class="section-icon-pill icon-pill-success"><i class="fas fa-user-plus"></i></div>
+                            <div>
+                                <h3>সাম্প্রতিক নিবন্ধন</h3>
+                                <p class="text-muted">নতুন যোগ দেওয়া ব্যবহারকারী ও পার্টনারগণ</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="adminRecentRegistrations"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Users View -->
+        <div id="adminUsersView" class="view">
+            <div class="container">
+                <h2 class="view-title">ব্যবহারকারী ব্যবস্থাপনা</h2>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>নাম</th>
+                                <th>ইমেইল</th>
+                                <th>ফোন</th>
+                                <th>অবস্থান</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>ক্রিয়া</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminUsersTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Sellers View -->
+        <div id="adminSellersView" class="view">
+            <div class="container">
+                <h2 class="view-title">বিক্রেতা ব্যবস্থাপনা</h2>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>নাম</th>
+                                <th>ধরন</th>
+                                <th>ইমেইল</th>
+                                <th>অবস্থান</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>ক্রিয়া</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminSellersTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Foods View -->
+        <div id="adminFoodsView" class="view">
+            <div class="container">
+                <h2 class="view-title">খাবার ব্যবস্থাপনা</h2>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>খাবারের নাম</th>
+                                <th>বিক্রেতা</th>
+                                <th>মূল্য</th>
+                                <th>বিভাগ</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>ক্রিয়া</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminFoodsTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Orders View -->
+        <div id="adminOrdersView" class="view">
+            <div class="container">
+                <h2 class="view-title">অর্ডার ব্যবস্থাপনা</h2>
+                
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>অর্ডার আইডি</th>
+                                <th>গ্রাহক</th>
+                                <th>বিক্রেতা</th>
+                                <th>মোট মূল্য</th>
+                                <th>স্ট্যাটাস</th>
+                                <th>তারিখ</th>
+                                <th>ক্রিয়া</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Reports View -->
+        <div id="adminReportsView" class="view">
+            <div class="container">
+                <h2 class="view-title">রিপোর্ট এবং বিশ্লেষণ</h2>
+                
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>বিক্রয় রিপোর্ট</h3>
+                        <div id="salesChart" class="chart-placeholder">
+                            <p>বিক্রয় চার্ট এখানে দেখানো হবে</p>
+                        </div>
+                    </div>
+                    <div class="report-card">
+                        <h3>শীর্ষ বিক্রেতা</h3>
+                        <div id="topSellersList"></div>
+                    </div>
+                    <div class="report-card">
+                        <h3>জনপ্রিয় খাবার</h3>
+                        <div id="topFoodsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal (iOS Glassmorphism & Role Slots) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <span class="modal-brand-badge">পে</span>
+                    <div>
+                        <h2>লগইন প্যানেল</h2>
+                        <p class="modal-subtitle">পেটুক বাংলাদেশে স্বাগতম, আপনার ভূমিকা নির্বাচন করুন</p>
+                    </div>
+                </div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Role Slots / Tabs -->
+                <div class="auth-role-tabs">
+                    <button type="button" class="auth-role-tab active" data-role="customer" onclick="setLoginRole('customer')">
+                        <i class="fas fa-user"></i>
+                        <span class="role-title">গ্রাহক</span>
+                        <span class="role-desc">খাবার অর্ডার</span>
+                    </button>
+                    <button type="button" class="auth-role-tab" data-role="seller" onclick="setLoginRole('seller')">
+                        <i class="fas fa-store"></i>
+                        <span class="role-title">দোকানদার</span>
+                        <span class="role-desc">রেস্তোরাঁ / কুক</span>
+                    </button>
+                    <button type="button" class="auth-role-tab" data-role="admin" onclick="setLoginRole('admin')">
+                        <i class="fas fa-user-shield"></i>
+                        <span class="role-title">অ্যাডমিন</span>
+                        <span class="role-desc">ম্যানেজমেন্ট</span>
+                    </button>
+                </div>
+
+                <!-- Role Info Hints -->
+                <div id="adminHintBox" class="auth-hint-box hint-admin" style="display: none;">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>অ্যাডমিন লগইন তথ্য:</strong> ইউজারনেম: <code>নাহিদ</code> | পাসওয়ার্ড: <code>নাহিদ ১০১০১০</code>
+                    </div>
+                </div>
+                <div id="sellerHintBox" class="auth-hint-box hint-seller" style="display: none;">
+                    <i class="fas fa-store"></i>
+                    <div>
+                        <strong>দোকানদার লগইন:</strong> রেস্তোরাঁ ও হোম-কুক পার্টনারদের জন্য খাদ্য তালিকা ও অর্ডার নিয়ন্ত্রণ।
+                    </div>
+                </div>
+                <div id="customerHintBox" class="auth-hint-box hint-customer">
+                    <i class="fas fa-shopping-bag"></i>
+                    <div>
+                        <strong>গ্রাহক লগইন:</strong> খাবার অর্ডার করতে এবং আপনার অর্ডার হিস্ট্রি দেখতে লগইন করুন।
+                    </div>
+                </div>
+
+                <form id="loginForm">
+                    <input type="hidden" id="loginUserType" value="customer">
+
+                    <div class="form-group">
+                        <label id="loginIdentifierLabel"><i class="fas fa-user"></i> ইমেইল বা মোবাইল নম্বর</label>
+                        <input type="text" id="loginEmail" required placeholder="ইমেইল বা ফোন নম্বর দিন">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> পাসওয়ার্ড</label>
+                        <div class="password-input-wrap">
+                            <input type="password" id="loginPassword" required placeholder="আপনার পাসওয়ার্ড দিন">
+                        </div>
+                    </div>
+
+                    <!-- Quick Autofill Pills for Testing -->
+                    <div class="quick-credentials-row">
+                        <span class="quick-label">কুইক টেস্ট ফিল:</span>
+                        <button type="button" class="btn-quick-fill admin-pill" onclick="quickFillCredentials('admin')">
+                            <i class="fas fa-key"></i> নাহিদ (অ্যাডমিন)
+                        </button>
+                        <button type="button" class="btn-quick-fill seller-pill" onclick="quickFillCredentials('seller')">
+                            <i class="fas fa-store"></i> স্পাইসি কিচেন
+                        </button>
+                        <button type="button" class="btn-quick-fill customer-pill" onclick="quickFillCredentials('customer')">
+                            <i class="fas fa-user"></i> রহিম করিম
+                        </button>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-block btn-auth-submit">
+                        <i class="fas fa-sign-in-alt"></i> গ্রাহক হিসেবে লগইন করুন
+                    </button>
+                </form>
+
+                <div class="divider">বা</div>
+
+                <div class="social-login">
+                    <button type="button" class="btn btn-social btn-google" id="googleLoginBtn">
+                        <i class="fab fa-google"></i> গুগল দিয়ে লগইন
+                    </button>
+                    <button type="button" class="btn btn-social btn-facebook" id="facebookLoginBtn">
+                        <i class="fab fa-facebook"></i> ফেসবুক দিয়ে লগইন
+                    </button>
+                </div>
+
+                <p class="text-center auth-switch-link">
+                    নতুন অ্যাকাউন্ট তৈরি করতে চান? <a href="#" id="switchToSignup">এখানে সাইন আপ করুন</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal (iOS Glassmorphism & Role Slots) -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content glass-modal">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <span class="modal-brand-badge">পে</span>
+                    <div>
+                        <h2>সাইন আপ</h2>
+                        <p class="modal-subtitle">পেটুক বাংলাদেশে যোগ দিন এবং দ্রুত সেবা উপভোগ করুন</p>
+                    </div>
+                </div>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Role Slots / Tabs for Signup -->
+                <div class="auth-role-tabs">
+                    <button type="button" class="auth-role-tab active" data-role="customer" onclick="setSignupRole('customer')">
+                        <i class="fas fa-user"></i>
+                        <span class="role-title">গ্রাহক</span>
+                        <span class="role-desc">খাবার অর্ডার</span>
+                    </button>
+                    <button type="button" class="auth-role-tab" data-role="seller" onclick="setSignupRole('seller')">
+                        <i class="fas fa-store"></i>
+                        <span class="role-title">দোকানদার</span>
+                        <span class="role-desc">রেস্তোরাঁ / কুক</span>
+                    </button>
+                    <button type="button" class="auth-role-tab" data-role="admin" onclick="setSignupRole('admin')">
+                        <i class="fas fa-user-shield"></i>
+                        <span class="role-title">অ্যাডমিন</span>
+                        <span class="role-desc">ম্যানেজমেন্ট</span>
+                    </button>
+                </div>
+
+                <form id="signupForm">
+                    <input type="hidden" id="signupUserType" value="customer">
+                    
+                    <div id="sellerTypeField" style="display: none;">
+                        <div class="form-group">
+                            <label><i class="fas fa-utensils"></i> বিক্রেতা ধরন</label>
+                            <select id="sellerType">
+                                <option value="restaurant">রেস্তোরাঁ (Restaurant)</option>
+                                <option value="homecook">হোম কুক (Home Cook)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="adminCodeField" style="display: none;">
+                        <div class="form-group">
+                            <label><i class="fas fa-key"></i> অ্যাডমিন সিক্রেট কোড</label>
+                            <input type="password" id="adminCode" placeholder="অ্যাডমিন কোড দিন (যেমন: admin123)">
+                            <small class="text-muted">অ্যাডমিন একাউন্ট তৈরি করতে বিশেষ অনুমোদন কোড প্রয়োজন</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label id="signupNameLabel"><i class="fas fa-user"></i> পুরো নাম</label>
+                        <input type="text" id="signupName" required placeholder="আপনার পুরো নাম">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> ইমেইল</label>
+                        <input type="email" id="signupEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> ফোন নম্বর (বাংলাদেশ)</label>
+                        <input type="tel" id="signupPhone" required placeholder="01XXX XXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> পাসওয়ার্ড</label>
+                        <input type="password" id="signupPassword" required placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড">
+                    </div>
+                    <div class="form-group">
+                        <label id="signupAddressLabel"><i class="fas fa-map-marker-alt"></i> ঠিকানা</label>
+                        <input type="text" id="signupAddress" required placeholder="বাসা/রোড, এলাকা">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-city"></i> অবস্থান / শহর</label>
+                        <select id="signupLocation" required>
+                            <option value="ঢাকা">ঢাকা</option>
+                            <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                            <option value="সিলেট">সিলেট</option>
+                            <option value="রাজশাহী">রাজশাহী</option>
+                            <option value="খুলনা">খুলনা</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="signupSubmitBtn" class="btn btn-primary btn-block btn-auth-submit">
+                        <i class="fas fa-user-plus"></i> গ্রাহক অ্যাকাউন্ট তৈরি করুন
+                    </button>
+                </form>
+
+                <p class="text-center auth-switch-link" style="margin-top: 1.25rem;">
+                    ইতিমধ্যে অ্যাকাউন্ট আছে? <a href="#" id="switchToLogin">এখানে লগইন করুন</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>আপনার কার্ট</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span>মোট:</span>
+                        <span id="cartTotal">০ টাকা</span>
+                    </div>
+                    <div class="payment-method">
+                        <label>পেমেন্ট পদ্ধতি</label>
+                        <select id="paymentMethod">
+                            <option value="cod">ক্যাশ অন ডেলিভারি</option>
+                            <option value="bkash">বিকাশ</option>
+                            <option value="nagad">নগদ</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="placeOrderBtn">অর্ডার করুন</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Food Details Modal -->
+    <div id="foodDetailsModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="foodDetailsTitle"></h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="foodDetailsContent"></div>
+        </div>
+    </div>
+
+    <!-- Location Modal -->
+    <div id="locationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>অবস্থান নির্বাচন করুন</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="location-list">
+                    <button class="location-item" data-location="ঢাকা">ঢাকা</button>
+                    <button class="location-item" data-location="চট্টগ্রাম">চট্টগ্রাম</button>
+                    <button class="location-item" data-location="সিলেট">সিলেট</button>
+                    <button class="location-item" data-location="রাজশাহী">রাজশাহী</button>
+                    <button class="location-item" data-location="খুলনা">খুলনা</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Food Modal -->
+    <div id="addFoodModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>নতুন খাবার যোগ করুন</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addFoodForm">
+                    <div class="form-group">
+                        <label>খাবারের নাম</label>
+                        <input type="text" id="foodName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>বর্ণনা</label>
+                        <textarea id="foodDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>মূল্য (টাকা)</label>
+                        <input type="number" id="foodPrice" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>বিভাগ</label>
+                        <select id="foodCategory" required>
+                            <option value="সকালের খাবার">সকালের খাবার</option>
+                            <option value="দুপুরের খাবার">দুপুরের খাবার</option>
+                            <option value="রাতের খাবার">রাতের খাবার</option>
+                            <option value="নাস্তা">নাস্তা</option>
+                            <option value="মিষ্টি ও পিঠা">মিষ্টি ও পিঠা</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ছবি URL</label>
+                        <input type="text" id="foodImage" placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="foodIsDonation"> দান খাবার হিসেবে চিহ্নিত করুন
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">যোগ করুন</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div id="orderTrackingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>অর্ডার ট্র্যাকিং</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="tracking-container" id="orderTrackingContent">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>নোটিফিকেশন</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="notificationsList" class="notification-list">
+                    <!-- JavaScript থেকে নোটিফিকেশনগুলো এখানে আসবে -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Floating Cart Button -->
+    <button id="floatingCartBtn" class="floating-btn" style="display: none;">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="floating-badge" id="floatingCartBadge">0</span>
+    </button>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="logo-icon">পে</div>
+            <div class="spinner"></div>
+            <h2>পেটুক বাংলাদেশ</h2>
+            <p>লোড হচ্ছে...</p>
+        </div>
+    </div>
+
+    <script src="script.js?v=3.0"></script>
+</body>
+</html>
